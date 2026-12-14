@@ -7,6 +7,7 @@ import SpotlightCard from './rb/SpotlightCard';
 import FlowingMenu from './rb/FlowingMenu';
 import * as C from './content';
 import { deliver } from './lib/notify';
+import { loadBusy } from './lib/calendar';
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -545,6 +546,53 @@ function Reel({ open, onClose }) {
 }
 
 /* ---------------- Booking ---------------- */
+/* ---------------- Kalendář volných termínů (Google Kalendář Sonie) ---------------- */
+const MONTHS = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function AvailCalendar({ value, onPick }) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const [month, setMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
+  const [busy, setBusy] = useState(null);
+  const [state, setState] = useState('idle');
+  useEffect(() => {
+    let alive = true; setState('loading');
+    const from = new Date(month); const to = new Date(month.getFullYear(), month.getMonth() + 1, 1);
+    loadBusy(from, to).then(b => { if (!alive) return; setBusy(b); setState(b ? 'ok' : 'off'); });
+    return () => { alive = false; };
+  }, [month]);
+  const first = (month.getDay() + 6) % 7; // pondělí = 0
+  const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const cells = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1))];
+  const canPrev = month > new Date(today.getFullYear(), today.getMonth(), 1);
+  const shift = n => setMonth(m => new Date(m.getFullYear(), m.getMonth() + n, 1));
+  return (
+    <div className="cal">
+      <div className="cal__head">
+        <button type="button" className="cal__nav" onClick={() => shift(-1)} disabled={!canPrev} aria-label="Předchozí měsíc">‹</button>
+        <strong>{MONTHS[month.getMonth()]} {month.getFullYear()}</strong>
+        <button type="button" className="cal__nav" onClick={() => shift(1)} aria-label="Další měsíc">›</button>
+      </div>
+      <div className="cal__grid" role="grid">
+        {['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'].map(d => <span key={d} className="cal__dow">{d}</span>)}
+        {cells.map((d, i) => {
+          if (!d) return <span key={'e' + i} />;
+          const k = iso(d); const past = d < today; const st = busy?.[k];
+          const off = past || st === 'busy';
+          return (
+            <button type="button" key={k} disabled={off} onClick={() => onPick(k)}
+              className={`cal__day ${st ? 'is-' + st : ''} ${past ? 'is-past' : ''} ${value === k ? 'is-sel' : ''}`}
+              aria-label={`${d.getDate()}. ${MONTHS[d.getMonth()]}${st === 'busy' ? ' – obsazeno' : st === 'partial' ? ' – částečně volno' : ''}`}>
+              {d.getDate()}
+            </button>
+          );
+        })}
+      </div>
+      {state === 'ok' && <p className="cal__legend"><span className="dot dot--free" /> volno <span className="dot dot--partial" /> částečně volno <span className="dot dot--busy" /> obsazeno</p>}
+      {state === 'loading' && <p className="cal__legend">Načítám volné termíny…</p>}
+    </div>
+  );
+}
+
 function Booking() {
   const [f, setF] = useState({ name: '', email: '', phone: '', service: 'DJing', date: '', unknown: false, place: '', length: '', sound: 'Nevím', msg: '' });
   const [sent, setSent] = useState('');
@@ -595,6 +643,11 @@ function Booking() {
             <label className="fld"><span>Telefon</span><input type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" /></label>
             <label className="fld"><span>Místo akce</span><input value={f.place} onChange={set('place')} /></label>
           </div>
+          {!f.unknown && (
+            <div className="fld"><span>Vyber termín v kalendáři</span>
+              <AvailCalendar value={f.date} onPick={d => setF(s => ({ ...s, date: d, unknown: false }))} />
+            </div>
+          )}
           <div className="form__row">
             <label className={`fld ${f.unknown ? 'is-off' : ''}`}><span>Termín</span><input type="date" value={f.date} onChange={set('date')} disabled={f.unknown} /></label>
             <label className="fld"><span>Délka vystoupení</span><input value={f.length} onChange={set('length')} placeholder="např. 4 hodiny" /></label>
