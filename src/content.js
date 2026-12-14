@@ -138,7 +138,7 @@ export const focus = {
   'tv-1': '45% 25%', 'tv-2': '48% 22%', reporter: '42% 24%', talent: '45% 22%', 'talent-star': '65% 45%',
   'talkshow-star': '50% 30%', 'talkshow-pink': '45% 25%', podcast: '50% 30%', radio: '55% 25%',
   crowd: '55% 78%', 'dj-slavia': '52% 22%', 'dj-bigboy': '33% 40%', 'sofa-pink': '40% 20%', playboy: '33% 20%', 'playboy-cover': '50% 0%', 'playboy-shoot': '62% 35%',
-  'bangers-2': '50% 40%', 'yt-wtf': '35% 40%', 'yt-sexona': '50% 35%', 'yt-playboy': '50% 8%', 'yt-udz': '50% 30%', 'yt-dj': '60% 35%', 'yt-zpevacka': '40% 30%', 'yt-coolfeed': '50% 35%'
+  'bangers-2': '50% 40%', 'yt-wtf': '35% 40%', 'yt-sexona': '50% 35%', 'yt-playboy': '55% 30%', 'yt-udz': '50% 30%', 'yt-dj': '60% 35%', 'yt-zpevacka': '40% 30%', 'yt-coolfeed': '50% 35%'
 };
 
 export const booking = {

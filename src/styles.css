@@ -257,8 +257,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 /* Playboy */
 .pb { position: relative; padding-block: var(--sec) calc(var(--sec) * 0.3); overflow: hidden; background: radial-gradient(70% 60% at 20% 50%, rgba(255, 61, 110, 0.16), transparent 65%); }
 .pb__bg { position: absolute; top: 50%; left: 0; transform: translateY(-50%); white-space: nowrap; font: 400 clamp(140px, 26vw, 420px)/0.8 var(--display); color: transparent; -webkit-text-stroke: 1px rgba(255, 61, 110, 0.22); pointer-events: none; }
-.pb__grid { position: relative; display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(28px, 4.5vw, 72px); align-items: center; }
-.pb__img { position: relative; margin: 0; aspect-ratio: 3 / 2; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 120px rgba(255, 61, 110, 0.18); }
+.pb__grid { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 100px); align-items: center; }
+.pb__img { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 120px rgba(255, 61, 110, 0.18); }
 .pb__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .pb__badge { position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--hot); color: #fff; font: 700 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; transform: rotate(-12deg); }
 .pb__badge strong { display: block; font: 400 30px/1 var(--display); letter-spacing: 0; color: #fff; }
@@ -397,7 +397,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   .dj__photos { grid-template-columns: repeat(3, 1fr); padding-top: 0; }
   .dj__ph--0 { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
   .dj__ph--2, .dj__ph--4 { margin-top: 0; }
-  .pb__img { max-width: none; }
+  .pb__img { max-width: 560px; }
   .hero__title { font-size: clamp(92px, 24vw, 340px); }
   .videos__grid { grid-template-columns: 1fr 1fr; }
   .vcard--reel { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
@@ -450,3 +450,4 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 @media (max-height: 820px) and (min-width: 761px) { .hero__kicker { display: none; } .hero__title { font-size: clamp(84px, min(17vw, 24vh), 320px); } }
 
 .shows .flowing-menu__image { background-position: 50% 35%; }
+.pb__badge { display: none; }
