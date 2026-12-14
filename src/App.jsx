@@ -7,7 +7,7 @@ import SpotlightCard from './rb/SpotlightCard';
 import FlowingMenu from './rb/FlowingMenu';
 import * as C from './content';
 import { deliver } from './lib/notify';
-import { loadBusy } from './lib/calendar';
+import { loadBusy, dayTimeline, hhmm, DAY_START, DAY_END } from './lib/calendar';
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -552,12 +552,12 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 function AvailCalendar({ value, onPick }) {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const [month, setMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
-  const [busy, setBusy] = useState(null);
+  const [data, setData] = useState(null);
   const [state, setState] = useState('idle');
   useEffect(() => {
     let alive = true; setState('loading');
     const from = new Date(month); const to = new Date(month.getFullYear(), month.getMonth() + 1, 1);
-    loadBusy(from, to).then(b => { if (!alive) return; setBusy(b); setState(b ? 'ok' : 'off'); });
+    loadBusy(from, to).then(b => { if (!alive) return; setData(b); setState(b ? 'ok' : 'off'); });
     return () => { alive = false; };
   }, [month]);
   const first = (month.getDay() + 6) % 7; // pondělí = 0
@@ -565,6 +565,10 @@ function AvailCalendar({ value, onPick }) {
   const cells = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1))];
   const canPrev = month > new Date(today.getFullYear(), today.getMonth(), 1);
   const shift = n => setMonth(m => new Date(m.getFullYear(), m.getMonth() + n, 1));
+  const inMonth = value && value.startsWith(iso(month).slice(0, 7));
+  const line = state === 'ok' && inMonth ? dayTimeline(data.blocks[value]) : null;
+  const span = DAY_END - DAY_START;
+  const sel = value ? new Date(value + 'T12:00:00') : null;
   return (
     <div className="cal">
       <div className="cal__head">
@@ -576,7 +580,7 @@ function AvailCalendar({ value, onPick }) {
         {['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'].map(d => <span key={d} className="cal__dow">{d}</span>)}
         {cells.map((d, i) => {
           if (!d) return <span key={'e' + i} />;
-          const k = iso(d); const past = d < today; const st = busy?.[k];
+          const k = iso(d); const past = d < today; const st = data?.status[k];
           const off = past || st === 'busy';
           return (
             <button type="button" key={k} disabled={off} onClick={() => onPick(k)}
@@ -589,6 +593,18 @@ function AvailCalendar({ value, onPick }) {
       </div>
       {state === 'ok' && <p className="cal__legend"><span className="dot dot--free" /> volno <span className="dot dot--partial" /> částečně volno <span className="dot dot--busy" /> obsazeno</p>}
       {state === 'loading' && <p className="cal__legend">Načítám volné termíny…</p>}
+      {line && (
+        <div className="tl" aria-live="polite">
+          <p className="tl__title">{sel.getDate()}. {MONTHS[sel.getMonth()]} – {line.every(x => !x.busy) ? 'celý den volno' : 'přehled dne'}</p>
+          <div className="tl__bar">
+            {line.map((x, i) => <span key={i} className={x.busy ? 'is-busy' : 'is-free'} style={{ left: `${(x.from - DAY_START) / span * 100}%`, width: `${(x.to - x.from) / span * 100}%` }} title={`${hhmm(x.from)}–${hhmm(x.to)} ${x.busy ? 'obsazeno' : 'volno'}`} />)}
+          </div>
+          <div className="tl__ticks">{[8, 12, 16, 20, 24].map(h => <span key={h} style={{ left: `${(h * 60 - DAY_START) / span * 100}%` }}>{h}:00</span>)}</div>
+          <ul className="tl__list">
+            {line.map((x, i) => <li key={i} className={x.busy ? 'is-busy' : 'is-free'}><b>{hhmm(x.from)}–{hhmm(x.to)}</b> {x.busy ? 'obsazeno' : 'volno'}</li>)}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

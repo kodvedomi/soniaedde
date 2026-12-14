@@ -9,13 +9,31 @@
 export const CALENDAR_ID = 'eddesonia@gmail.com';
 export const CALENDAR_KEY = ''; // sem patří API klíč z Google Cloud – dokud je prázdný, kalendář jen nabízí výběr data
 
-// Kolik hodin obsazeno za den už znamená „obsazeno“ (méně = „částečně volno“)
-const FULL_DAY_HOURS = 3;
+// Den se počítá jako „obsazeno“, když mezi DAY_START a DAY_END zbývají méně než 2 hodiny volna.
+export const DAY_START = 8 * 60;   // 8:00
+export const DAY_END = 24 * 60;    // 24:00
+const MIN_FREE = 120;
 const TZ = 'Europe/Prague';
 
-const dayKey = d => d.toLocaleDateString('sv-SE', { timeZone: TZ }); // RRRR-MM-DD
+const fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+// rozloží okamžik na den (RRRR-MM-DD) a minutu dne v pražském čase
+function local(d) {
+  const p = Object.fromEntries(fmt.formatToParts(d).map(x => [x.type, x.value]));
+  return { key: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) };
+}
 
-// Vrací { 'RRRR-MM-DD': 'busy' | 'partial' } pro zadané období, nebo null, když kalendář není napojený / nejde načíst.
+// sloučí překrývající se úseky [od, do] v minutách
+function merge(list) {
+  const out = [];
+  for (const [a, b] of list.sort((x, y) => x[0] - y[0])) {
+    if (out.length && a <= out[out.length - 1][1]) out[out.length - 1][1] = Math.max(out[out.length - 1][1], b);
+    else out.push([a, b]);
+  }
+  return out;
+}
+
+// Vrací { status: { 'RRRR-MM-DD': 'busy' | 'partial' }, blocks: { 'RRRR-MM-DD': [[odMin, doMin], …] } },
+// nebo null, když kalendář není napojený / nejde načíst.
 export async function loadBusy(from, to) {
   if (!CALENDAR_KEY || !CALENDAR_ID) return null;
   try {
@@ -28,21 +46,40 @@ export async function loadBusy(from, to) {
     const j = await r.json();
     const cal = j.calendars?.[CALENDAR_ID];
     if (!cal || cal.errors?.length) return null;
-    const minutes = {};
+    const blocks = {};
     for (const b of cal.busy || []) {
       let s = new Date(b.start); const e = new Date(b.end);
       while (s < e) {
-        const k = dayKey(s);
-        const next = new Date(s); next.setHours(24, 0, 0, 0);
-        const end = e < next ? e : next;
-        minutes[k] = (minutes[k] || 0) + (end - s) / 60000;
+        const { key, min } = local(s);
+        const toMidnight = new Date(s.getTime() + (1440 - min) * 60000);
+        const end = e < toMidnight ? e : toMidnight;
+        const endMin = end === e ? min + Math.round((e - s) / 60000) : 1440;
+        (blocks[key] ||= []).push([min, Math.min(1440, endMin)]);
         s = end;
       }
     }
-    const out = {};
-    for (const [k, m] of Object.entries(minutes)) out[k] = m >= FULL_DAY_HOURS * 60 ? 'busy' : 'partial';
-    return out;
+    const status = {};
+    for (const k of Object.keys(blocks)) {
+      blocks[k] = merge(blocks[k]);
+      const busyInDay = blocks[k].reduce((t, [a, b]) => t + Math.max(0, Math.min(b, DAY_END) - Math.max(a, DAY_START)), 0);
+      status[k] = (DAY_END - DAY_START) - busyInDay < MIN_FREE ? 'busy' : 'partial';
+    }
+    return { status, blocks };
   } catch {
     return null;
   }
 }
+
+// Z obsazených úseků udělá seznam úseků dne mezi DAY_START a DAY_END: [{ from, to, busy }]
+export function dayTimeline(blocks = []) {
+  const out = []; let t = DAY_START;
+  for (const [a0, b0] of blocks) {
+    const a = Math.max(a0, DAY_START), b = Math.min(b0, DAY_END);
+    if (b <= a) continue;
+    if (a > t) out.push({ from: t, to: a, busy: false });
+    out.push({ from: a, to: b, busy: true }); t = b;
+  }
+  if (t < DAY_END) out.push({ from: t, to: DAY_END, busy: false });
+  return out;
+}
+export const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
