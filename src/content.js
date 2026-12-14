@@ -71,12 +71,12 @@ export const mod = {
   ],
   showsTitle: 'Z televizních obrazovek',
   shows: [
-    { text: 'Úplně debilní zprávy', meta: 'Prima COOL · satirická rubrika', image: 'tv-2' },
-    { text: 'WTF', meta: 'Prima COOL · humorné skeče', image: 'tv-1' },
-    { text: 'ČSMT After Show', meta: 'Česko Slovensko má talent', image: 'talent' },
-    { text: 'Sexoňa', meta: 'TV Barrandov', image: 'talkshow-star' },
-    { text: 'Šlajska House', meta: 'reality show', image: 'talkshow-pink' },
-    { text: 'COOLfeed', meta: 'Prima COOL · moderátorka a reportérka', image: 'reporter' }
+    { text: 'Úplně debilní zprávy', meta: 'Prima COOL · satirická rubrika', image: 'sh-udz' },
+    { text: 'WTF', meta: 'Prima COOL · humorné skeče', image: 'sh-wtf' },
+    { text: 'ČSMT After Show', meta: 'Česko Slovensko má talent', image: 'sh-csmt' },
+    { text: 'Sexoňa', meta: 'TV Barrandov', image: 'sh-sexona' },
+    { text: 'Šlajska House', meta: 'reality show', image: 'sh-slajska' },
+    { text: 'COOLfeed', meta: 'Prima COOL · moderátorka a reportérka', image: 'sh-coolfeed' }
   ],
   live: [
     'Vedle studií je mým druhým domovem živé pódium. Mám za sebou nespočet akcí — od komorních setkání v malých hospůdkách až po velké open-air akce s návštěvností kolem <b>25 000 lidí</b>.',

@@ -448,3 +448,5 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 }
 
 @media (max-height: 820px) and (min-width: 761px) { .hero__kicker { display: none; } .hero__title { font-size: clamp(84px, min(17vw, 24vh), 320px); } }
+
+.shows .flowing-menu__image { background-position: 50% 35%; }
