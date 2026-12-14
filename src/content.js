@@ -73,9 +73,9 @@ export const mod = {
   shows: [
     { text: 'Úplně debilní zprávy', meta: 'Prima COOL · satirická rubrika', image: 'sh-udz' },
     { text: 'WTF', meta: 'Prima COOL · humorné skeče', image: 'sh-wtf' },
-    { text: 'ČSMT After Show', meta: 'Česko Slovensko má talent', image: 'sh-csmt' },
+    { text: 'ČSMT After Show', meta: 'Česko Slovensko má talent', image: 'sh-csmt-v2' },
     { text: 'Sexoňa', meta: 'TV Barrandov', image: 'sh-sexona' },
-    { text: 'Šlajska House', meta: 'reality show', image: 'sh-slajska' },
+    { text: 'Šlajska House', meta: 'reality show', image: 'sh-slajska-v2' },
     { text: 'COOLfeed', meta: 'Prima COOL · moderátorka a reportérka', image: 'sh-coolfeed' }
   ],
   live: [
@@ -117,7 +117,7 @@ export const videos = [
   { title: 'Sexoňa', tag: 'TV Barrandov', img: 'yt-sexona', href: 'https://www.youtube.com/watch?v=zANjKlny9H8' },
   { title: 'Zpěvačka', tag: 'Hudba', img: 'yt-zpevacka', href: 'https://www.youtube.com/watch?v=ANLrf_qD7TI' },
   { title: 'COOLfeed', tag: 'Prima COOL', img: 'yt-coolfeed', href: 'https://www.youtube.com/watch?v=aDfb2MmqMeM' },
-  { title: 'Playboy', tag: 'Titulní strana', img: 'yt-playboy', href: 'https://www.youtube.com/watch?v=fnvptGKIo28' }
+  { title: 'Playboy', tag: 'Titulní strana', img: 'yt-playboy-v2', href: 'https://www.youtube.com/watch?v=fnvptGKIo28' }
 ];
 
 export const bridge = {
@@ -139,7 +139,7 @@ export const focus = {
   'tv-1': '45% 25%', 'tv-2': '48% 22%', reporter: '42% 24%', talent: '45% 22%', 'talent-star': '65% 45%',
   'talkshow-star': '50% 30%', 'talkshow-pink': '45% 25%', podcast: '50% 30%', radio: '55% 25%',
   crowd: '55% 78%', 'dj-slavia': '52% 22%', 'dj-bigboy': '33% 40%', 'sofa-pink': '40% 20%', playboy: '33% 20%', 'playboy-cover': '50% 0%', 'playboy-shoot': '62% 35%',
-  'bangers-2': '50% 40%', 'g-01': '50% 35%', 'g-02': '50% 35%', 'g-03': '50% 35%', 'g-04': '50% 35%', 'g-05': '50% 35%', 'g-06': '50% 35%', 'g-07': '50% 35%', 'g-08': '50% 35%', 'g-09': '50% 35%', 'g-10': '50% 35%', 'g-11': '50% 35%', 'g-12': '50% 35%', 'g-13': '50% 35%', 'g-14': '50% 35%', 'g-15': '50% 35%', 'g-16': '50% 35%', 'g-17': '50% 35%', 'g-18': '50% 35%', 'g-19': '50% 35%', 'g-20': '50% 35%', 'g-21': '50% 35%', 'g-22': '50% 35%', 'g-24': '50% 35%', 'g-25': '50% 35%', 'g-26': '50% 35%', 'g-28': '50% 35%', 'yt-wtf': '35% 40%', 'yt-sexona': '50% 35%', 'svc-dj': '65% 30%', 'yt-playboy': '55% 30%', 'yt-udz': '50% 30%', 'yt-dj': '60% 35%', 'yt-zpevacka': '40% 30%', 'yt-coolfeed': '50% 35%'
+  'bangers-2': '50% 40%', 'g-01': '50% 35%', 'g-02': '50% 35%', 'g-03': '50% 35%', 'g-04': '50% 35%', 'g-05': '50% 35%', 'g-06': '50% 35%', 'g-07': '50% 35%', 'g-08': '50% 35%', 'g-09': '50% 35%', 'g-10': '50% 35%', 'g-11': '50% 35%', 'g-12': '50% 35%', 'g-13': '50% 35%', 'g-14': '50% 35%', 'g-15': '50% 35%', 'g-16': '50% 35%', 'g-17': '50% 35%', 'g-18': '50% 35%', 'g-19': '50% 35%', 'g-20': '50% 35%', 'g-21': '50% 35%', 'g-22': '50% 35%', 'g-24': '50% 35%', 'g-25': '50% 35%', 'g-26': '50% 35%', 'g-28': '50% 35%', 'yt-wtf': '35% 40%', 'yt-sexona': '50% 35%', 'svc-dj': '65% 30%', 'yt-playboy-v2': '55% 30%', 'yt-udz': '50% 30%', 'yt-dj': '60% 35%', 'yt-zpevacka': '40% 30%', 'yt-coolfeed': '50% 35%'
 };
 
 export const booking = {
