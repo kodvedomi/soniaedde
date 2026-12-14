@@ -394,7 +394,7 @@ function Playboy() {
       <div className="pb__bg" aria-hidden="true">COVER STAR</div>
       <div className="wrap pb__grid">
         <figure className="pb__img reveal">
-          <Img name={'playboy'} alt="Sonia Edde – Playboy" />
+          <Img name={'playboy-cover'} alt="Sonia Edde – titulní strana Playboye, duben 2020" />
           <span className="pb__badge"><strong>{C.playboy.year}</strong>Cover</span>
         </figure>
         <div className="pb__copy">
