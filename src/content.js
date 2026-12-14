@@ -111,12 +111,12 @@ export const playboy = {
 };
 
 export const videos = [
-  { title: 'Úplně debilní zprávy', tag: 'Prima COOL', img: 'tv-2', href: 'https://www.youtube.com/watch?v=uOYDhp9_KKE' },
-  { title: 'DJ set', tag: 'DJka', img: 'kiss-1', href: 'https://www.youtube.com/watch?v=RBs_6YgmpYE' },
+  { title: 'Úplně debilní zprávy', tag: 'Prima COOL', img: 'yt-udz', href: 'https://www.youtube.com/watch?v=uOYDhp9_KKE' },
+  { title: 'DJ set', tag: 'DJka', img: 'yt-dj', href: 'https://www.youtube.com/watch?v=RBs_6YgmpYE' },
   { title: 'WTF', tag: 'Prima COOL', img: 'yt-wtf', href: 'https://www.youtube.com/watch?v=r2wktT7F_Ss' },
   { title: 'Sexoňa', tag: 'TV Barrandov', img: 'yt-sexona', href: 'https://www.youtube.com/watch?v=zANjKlny9H8' },
-  { title: 'Zpěvačka', tag: 'Hudba', img: 'sofa-pink', href: 'https://www.youtube.com/watch?v=ANLrf_qD7TI' },
-  { title: 'COOLfeed', tag: 'Prima COOL', img: 'reporter', href: 'https://www.youtube.com/watch?v=aDfb2MmqMeM' },
+  { title: 'Zpěvačka', tag: 'Hudba', img: 'yt-zpevacka', href: 'https://www.youtube.com/watch?v=ANLrf_qD7TI' },
+  { title: 'COOLfeed', tag: 'Prima COOL', img: 'yt-coolfeed', href: 'https://www.youtube.com/watch?v=aDfb2MmqMeM' },
   { title: 'Playboy', tag: 'Titulní strana', img: 'yt-playboy', href: 'https://www.youtube.com/watch?v=fnvptGKIo28' }
 ];
 
@@ -138,7 +138,7 @@ export const focus = {
   'tv-1': '45% 25%', 'tv-2': '48% 22%', reporter: '42% 24%', talent: '45% 22%', 'talent-star': '65% 45%',
   'talkshow-star': '50% 30%', 'talkshow-pink': '45% 25%', podcast: '50% 30%', radio: '55% 25%',
   crowd: '55% 78%', 'dj-slavia': '52% 22%', 'dj-bigboy': '33% 40%', 'sofa-pink': '40% 20%', playboy: '33% 20%',
-  'bangers-2': '50% 40%', 'yt-wtf': '35% 40%', 'yt-sexona': '50% 35%', 'yt-playboy': '70% 30%'
+  'bangers-2': '50% 40%', 'yt-wtf': '35% 40%', 'yt-sexona': '50% 35%', 'yt-playboy': '50% 8%', 'yt-udz': '50% 30%', 'yt-dj': '60% 35%', 'yt-zpevacka': '40% 30%', 'yt-coolfeed': '50% 35%'
 };
 
 export const booking = {
