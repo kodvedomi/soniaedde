@@ -1,6 +1,6 @@
 // Odesílání poptávek rovnou na e-mail Sonii přes Web3Forms (web3forms.com).
 // Klíč je veřejný (smí být v kódu) – určuje, na jaký e-mail zprávy chodí.
-export const FORMS_KEY = '';
+export const FORMS_KEY = '3c73dc95-79c4-4087-a077-cda7e695ae66';
 
 // Vrací 'ok' (odesláno) nebo 'mail' (záložně otevřen e-mail u návštěvníka).
 export async function deliver(to, subject, body, who = {}) {

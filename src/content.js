@@ -112,10 +112,12 @@ export const playboy = {
 
 export const videos = [
   { title: 'Úplně debilní zprávy', tag: 'Prima COOL', img: 'tv-2', href: 'https://www.youtube.com/watch?v=uOYDhp9_KKE' },
-  { title: 'DJ set', tag: 'DJka', img: 'kiss-1', href: 'https://www.youtube.com/watch?v=k_rxQXkeMF8' },
-  { title: 'WTF', tag: 'Prima COOL', img: 'tv-1', href: 'https://www.youtube.com/watch?v=1LujsKOXZeQ' },
+  { title: 'DJ set', tag: 'DJka', img: 'kiss-1', href: 'https://www.youtube.com/watch?v=RBs_6YgmpYE' },
+  { title: 'WTF', tag: 'Prima COOL', img: 'tv-1', href: 'https://www.youtube.com/watch?v=r2wktT7F_Ss' },
   { title: 'Sexoňa', tag: 'TV Barrandov', img: 'talkshow-star', href: 'https://www.youtube.com/watch?v=zANjKlny9H8' },
-  { title: 'Zpěvačka', tag: 'Hudba', img: 'sofa-pink', href: 'https://www.youtube.com/watch?v=ANLrf_qD7TI' }
+  { title: 'Zpěvačka', tag: 'Hudba', img: 'sofa-pink', href: 'https://www.youtube.com/watch?v=ANLrf_qD7TI' },
+  { title: 'COOLfeed', tag: 'Prima COOL', img: 'reporter', href: 'https://www.youtube.com/watch?v=aDfb2MmqMeM' },
+  { title: 'Playboy', tag: 'Titulní strana', img: 'playboy', href: 'https://www.youtube.com/watch?v=fnvptGKIo28' }
 ];
 
 export const bridge = {
